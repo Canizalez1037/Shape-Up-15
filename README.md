@@ -1,5 +1,7 @@
-# Shape Up 13
+# Shape Up 15
 
-Copied from Shape-up-12, with a completed Chapter 13 Meditation page at `stress/meditate.html`.
+Based on Shape Up 14. Chapter 15 adds 360-degree resource icon animations on hover, automatic dark mode, and reduced-motion support in `styles/main.css`. The shared stylesheet is linked on all pages.
 
-**Media upload required:** Add five files to the `media/` folder: `meditation.mp4`, `ambient_grand_piano.mp3`, `body_and_soul.mp3`, `waves_and_tears.mp3`, `time_inevitability.mp3`. These files are in the completed project ZIP supplied in ChatGPT. Until they are uploaded, the playback controls will not work.
+Open `index.html` to view the site. To test dark mode, switch your system or browser color preference. Hover over the resource icons or their links to test animation.
+
+The original meditation media sources are preserved. Three media files are not included locally (`meditation.mp4`, `ambient_grand_piano.mp3`, and `body_and_soul.mp3`); the page uses the existing Shape Up 13 remote fallbacks. The original font fallback is also preserved.

@@ -1,4 +1,4 @@
-/* Shape Up 14 - responsive CSS grid layout */
+/* Shape Up 15 - responsive layout, animation, and color scheme */
 
 /* Reset */
 * {
@@ -373,3 +373,167 @@ header h1 {
     line-height: 1.45;
 }
 .stress-tips-list li::marker { color: steelblue; }
+
+/* Chapter 15: rotate each resource icon on hover or keyboard focus */
+@keyframes rotate-icon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.resources li:hover::before,
+.resources li:focus-within::before {
+    animation: rotate-icon 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resources li:hover::before,
+    .resources li:focus-within::before {
+        animation: none;
+    }
+}
+
+/* Chapter 15: alternate color scheme */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --dark-background: #181c21;
+        --dark-panel: #232b34;
+        --dark-text: #f0f3f6;
+        --dark-blue: #9bc8ed;
+        --dark-accent: #f3b2b2;
+        --dark-nav: #294f70;
+        --dark-border: #789fbe;
+    }
+
+    html, body {
+        background-color: var(--dark-background);
+        color: var(--dark-text);
+    }
+
+    header {
+        background-image: linear-gradient(to bottom, #202a35, #354c63);
+        border-color: var(--dark-border);
+    }
+
+    header h1,
+    .strength-page h3 {
+        color: var(--dark-blue);
+    }
+
+    .navbar,
+    .navbar .menu,
+    .navbar a.current,
+    .navbar a.current:visited,
+    .navbar a.current:hover,
+    .navbar a.current:focus-visible,
+    footer {
+        background-color: var(--dark-nav);
+        color: white;
+    }
+
+    .navbar .submenu,
+    .navbar a:hover,
+    .navbar a:focus-visible {
+        background-color: #1f3a53;
+    }
+
+    .resources,
+    body .calorie-page .resources {
+        background-color: var(--dark-panel);
+        border-color: var(--dark-border);
+    }
+
+    .resources h2,
+    body .calorie-page .resources h2,
+    body .calorie-content h1,
+    body .meal-heading,
+    body #meal-form legend,
+    body #meal-form .required-marker {
+        color: var(--dark-accent);
+    }
+
+    section a:link,
+    section a:visited {
+        color: var(--dark-accent);
+    }
+
+    .resources a:link,
+    .resources a:visited,
+    section a:hover,
+    section a:focus {
+        color: var(--dark-blue);
+    }
+
+    .resources a:hover,
+    .resources a:focus {
+        color: var(--dark-accent);
+    }
+
+    .strength-page li::marker,
+    .stress-tips-list li::marker {
+        color: var(--dark-blue);
+    }
+
+    .resources li::before {
+        filter: brightness(0) invert(1);
+    }
+
+    /* Page-specific styles load after main.css; use more specific selectors. */
+    body .calorie-table {
+        color: var(--dark-text);
+        background-color: var(--dark-panel);
+        border-color: var(--dark-border);
+    }
+
+    body .calorie-table thead {
+        background-color: var(--dark-nav);
+        color: white;
+    }
+
+    body #meal-form fieldset {
+        border-color: var(--dark-border);
+    }
+
+    body #meal-form .form-grid input,
+    body #meal-form .form-grid select,
+    body #meal-form textarea {
+        background-color: var(--dark-panel);
+        color: var(--dark-text);
+        border-color: var(--dark-border);
+    }
+
+    body #meal-form :is(input, select, textarea):focus-visible {
+        outline-color: var(--dark-blue);
+    }
+
+    body #meal-form input[type="checkbox"],
+    body #meal-form input[type="radio"] {
+        accent-color: var(--dark-blue);
+    }
+
+    body #meal-form .submit-button {
+        background-color: var(--dark-nav);
+        color: white;
+    }
+
+    body #meal-form .submit-button:hover {
+        background-color: #1f3a53;
+    }
+
+    body #meal-form .reset-button {
+        background-color: #3a4652;
+        color: var(--dark-text);
+        border-color: var(--dark-border);
+    }
+
+    body #meal-form .reset-button:hover {
+        background-color: #4b5a69;
+    }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 639px) {
+    body .calorie-table .category {
+        background-color: var(--dark-nav);
+        color: white;
+    }
+}
